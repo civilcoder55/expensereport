@@ -20,7 +20,6 @@ type Expense struct {
 
 func PrintReport(expenses []Expense) {
 	total := 0
-	mealExpenses := calculateTotalMealExpenses(expenses)
 
 	fmt.Printf("Expenses %s\n", time.Now().Format("2006-01-02"))
 
@@ -29,7 +28,7 @@ func PrintReport(expenses []Expense) {
 		total += expense.Amount
 	}
 
-	fmt.Printf("Meal expenses: %d\n", mealExpenses)
+	fmt.Printf("Meal expenses: %d\n", calculateTotalMealExpenses(expenses))
 	fmt.Printf("Total expenses: %d\n", total)
 }
 
