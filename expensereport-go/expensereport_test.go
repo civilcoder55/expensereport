@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"testing"
+	"time"
 )
 
 func captureStdout(f func()) string {
@@ -34,7 +35,7 @@ func TestPrintReport(t *testing.T) {
 		PrintReport(expenses)
 	})
 
-	expected := `Expenses 2026-01-02
+	expected := `Expenses ` + time.Now().Format("2006-01-02") + `
 Dinner	6000	X
 Breakfast	1500	X
 Car Rental	4000	 
