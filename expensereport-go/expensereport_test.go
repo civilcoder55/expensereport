@@ -27,6 +27,7 @@ func TestPrintReport(t *testing.T) {
 		{Type: Dinner, Amount: 6000},
 		{Type: Breakfast, Amount: 1500},
 		{Type: CarRental, Amount: 4000},
+		{Type: Dinner, Amount: 3000},
 	}
 
 	result := captureStdout(func() {
@@ -37,8 +38,9 @@ func TestPrintReport(t *testing.T) {
 Dinner	6000	X
 Breakfast	1500	X
 Car Rental	4000	 
-Meal expenses: 7500
-Total expenses: 11500
+Dinner	3000	 
+Meal expenses: 10500
+Total expenses: 14500
 `
 
 	if result != expected {
