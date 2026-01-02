@@ -6,14 +6,15 @@ import (
 )
 
 type ExpenseType struct {
-	name   string
-	IsMeal bool
+	name                 string
+	IsMeal               bool
+	OverExpenseThreshold int
 }
 
 var (
-	Dinner    = ExpenseType{name: "Dinner", IsMeal: true}
-	Breakfast = ExpenseType{name: "Breakfast", IsMeal: true}
-	CarRental = ExpenseType{name: "Car Rental", IsMeal: false}
+	Dinner    = ExpenseType{name: "Dinner", IsMeal: true, OverExpenseThreshold: 5000}
+	Breakfast = ExpenseType{name: "Breakfast", IsMeal: true, OverExpenseThreshold: 1000}
+	CarRental = ExpenseType{name: "Car Rental", IsMeal: false, OverExpenseThreshold: 0}
 )
 
 type Expense struct {
@@ -35,7 +36,7 @@ func (e Expense) GetName() string {
 }
 
 func (e Expense) GetOverExpenseMarker() string {
-	if e.Type == Dinner && e.Amount > 5000 || e.Type == Breakfast && e.Amount > 1000 {
+	if e.Type.OverExpenseThreshold > 0 && e.Amount > e.Type.OverExpenseThreshold {
 		return "X"
 	}
 	return " "
