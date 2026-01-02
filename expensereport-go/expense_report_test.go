@@ -47,5 +47,4 @@ Total expenses: 14500
 	if result != expected {
 		t.Errorf("Result was incorrect, got: %q, expected: %q.", result, expected)
 	}
-
 }
