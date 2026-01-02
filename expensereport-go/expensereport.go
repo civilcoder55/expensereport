@@ -29,16 +29,6 @@ func PrintReport(expenses []Expense) {
 			mealExpenses += expense.Amount
 		}
 
-		var expenseName string
-		switch expense.Type {
-		case Dinner:
-			expenseName = "Dinner"
-		case Breakfast:
-			expenseName = "Breakfast"
-		case CarRental:
-			expenseName = "Car Rental"
-		}
-
 		var mealOverExpensesMarker string
 		if expense.Type == Dinner && expense.Amount > 5000 || expense.Type == Breakfast && expense.Amount > 1000 {
 			mealOverExpensesMarker = "X"
@@ -46,10 +36,23 @@ func PrintReport(expenses []Expense) {
 			mealOverExpensesMarker = " "
 		}
 
-		fmt.Printf("%s\t%d\t%s\n", expenseName, expense.Amount, mealOverExpensesMarker)
+		fmt.Printf("%s\t%d\t%s\n", expense.Name(), expense.Amount, mealOverExpensesMarker)
 		total += expense.Amount
 	}
 
 	fmt.Printf("Meal expenses: %d\n", mealExpenses)
 	fmt.Printf("Total expenses: %d\n", total)
+}
+
+func (e Expense) Name() string {
+	switch e.Type {
+	case Dinner:
+		return "Dinner"
+	case Breakfast:
+		return "Breakfast"
+	case CarRental:
+		return "Car Rental"
+	default:
+		return ""
+	}
 }
