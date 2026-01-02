@@ -20,15 +20,11 @@ type Expense struct {
 
 func PrintReport(expenses []Expense) {
 	total := 0
-	mealExpenses := 0
+	mealExpenses := calculateTotalMealExpenses(expenses)
 
 	fmt.Printf("Expenses %s\n", time.Now().Format("2006-01-02"))
 
 	for _, expense := range expenses {
-		if expense.Type == Dinner || expense.Type == Breakfast {
-			mealExpenses += expense.Amount
-		}
-
 		var mealOverExpensesMarker string
 		if expense.Type == Dinner && expense.Amount > 5000 || expense.Type == Breakfast && expense.Amount > 1000 {
 			mealOverExpensesMarker = "X"
@@ -55,4 +51,14 @@ func (e Expense) Name() string {
 	default:
 		return ""
 	}
+}
+
+func calculateTotalMealExpenses(expenses []Expense) int {
+	total := 0
+	for _, expense := range expenses {
+		if expense.Type == Dinner || expense.Type == Breakfast {
+			total += expense.Amount
+		}
+	}
+	return total
 }
