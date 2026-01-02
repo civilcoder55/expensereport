@@ -5,12 +5,15 @@ import (
 	"time"
 )
 
-type ExpenseType int
+type ExpenseType struct {
+	name   string
+	IsMeal bool
+}
 
-const (
-	Dinner ExpenseType = iota + 1
-	Breakfast
-	CarRental
+var (
+	Dinner    = ExpenseType{name: "Dinner", IsMeal: true}
+	Breakfast = ExpenseType{name: "Breakfast", IsMeal: true}
+	CarRental = ExpenseType{name: "Car Rental", IsMeal: false}
 )
 
 type Expense struct {
@@ -28,16 +31,7 @@ func PrintReport(expenses []Expense) {
 }
 
 func (e Expense) GetName() string {
-	switch e.Type {
-	case Dinner:
-		return "Dinner"
-	case Breakfast:
-		return "Breakfast"
-	case CarRental:
-		return "Car Rental"
-	default:
-		return ""
-	}
+	return e.Type.name
 }
 
 func (e Expense) GetOverExpenseMarker() string {
@@ -50,7 +44,7 @@ func (e Expense) GetOverExpenseMarker() string {
 func calculateTotalMealExpenses(expenses []Expense) int {
 	total := 0
 	for _, expense := range expenses {
-		if expense.Type == Dinner || expense.Type == Breakfast {
+		if expense.Type.IsMeal {
 			total += expense.Amount
 		}
 	}
