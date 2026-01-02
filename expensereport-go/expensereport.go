@@ -25,7 +25,7 @@ func PrintReport(expenses []Expense) {
 	fmt.Printf("Expenses %s\n", time.Now().Format("2006-01-02"))
 
 	for _, expense := range expenses {
-		fmt.Printf("%s\t%d\t%s\n", expense.Name(), expense.Amount, expense.GetOverExpenseMarker())
+		fmt.Printf("%s\t%d\t%s\n", expense.GetName(), expense.Amount, expense.GetOverExpenseMarker())
 		total += expense.Amount
 	}
 
@@ -33,7 +33,7 @@ func PrintReport(expenses []Expense) {
 	fmt.Printf("Total expenses: %d\n", total)
 }
 
-func (e Expense) Name() string {
+func (e Expense) GetName() string {
 	switch e.Type {
 	case Dinner:
 		return "Dinner"
