@@ -24,11 +24,8 @@ type Expense struct {
 
 func PrintReport(expenses []Expense) {
 	printHeader()
-
 	printExpenseLines(expenses)
-
-	fmt.Printf("Meal expenses: %d\n", calculateTotalMealExpenses(expenses))
-	fmt.Printf("Total expenses: %d\n", calculateTotalExpenses(expenses))
+	printFooter(expenses)
 }
 
 func (e Expense) GetName() string {
@@ -68,4 +65,9 @@ func printExpenseLines(expenses []Expense) {
 
 func printHeader() {
 	fmt.Printf("Expenses %s\n", time.Now().Format("2006-01-02"))
+}
+
+func printFooter(expenses []Expense) {
+	fmt.Printf("Meal expenses: %d\n", calculateTotalMealExpenses(expenses))
+	fmt.Printf("Total expenses: %d\n", calculateTotalExpenses(expenses))
 }
