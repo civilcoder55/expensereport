@@ -25,14 +25,7 @@ func PrintReport(expenses []Expense) {
 	fmt.Printf("Expenses %s\n", time.Now().Format("2006-01-02"))
 
 	for _, expense := range expenses {
-		var mealOverExpensesMarker string
-		if expense.Type == Dinner && expense.Amount > 5000 || expense.Type == Breakfast && expense.Amount > 1000 {
-			mealOverExpensesMarker = "X"
-		} else {
-			mealOverExpensesMarker = " "
-		}
-
-		fmt.Printf("%s\t%d\t%s\n", expense.Name(), expense.Amount, mealOverExpensesMarker)
+		fmt.Printf("%s\t%d\t%s\n", expense.Name(), expense.Amount, expense.GetOverExpenseMarker())
 		total += expense.Amount
 	}
 
@@ -51,6 +44,13 @@ func (e Expense) Name() string {
 	default:
 		return ""
 	}
+}
+
+func (e Expense) GetOverExpenseMarker() string {
+	if e.Type == Dinner && e.Amount > 5000 || e.Type == Breakfast && e.Amount > 1000 {
+		return "X"
+	}
+	return " "
 }
 
 func calculateTotalMealExpenses(expenses []Expense) int {
