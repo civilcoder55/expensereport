@@ -5,6 +5,11 @@ import (
 	"time"
 )
 
+const (
+	CHECKED_MARKER   = "X"
+	UNCHECKED_MARKER = " "
+)
+
 type ExpenseType struct {
 	name                 string
 	IsMeal               bool
@@ -34,9 +39,9 @@ func (e Expense) GetName() string {
 
 func (e Expense) GetOverExpenseMarker() string {
 	if e.Type.OverExpenseThreshold > 0 && e.Amount > e.Type.OverExpenseThreshold {
-		return "X"
+		return CHECKED_MARKER
 	}
-	return " "
+	return UNCHECKED_MARKER
 }
 
 func calculateTotalMealExpenses(expenses []Expense) int {
